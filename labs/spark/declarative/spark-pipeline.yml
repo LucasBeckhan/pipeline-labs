@@ -1,0 +1,10 @@
+name: ecommerce_declarative_pipeline
+libraries:
+  - glob:
+      include: transformations/**
+storage: file:///workspace/checkpoints/spark/declarative
+configuration:
+  spark.master: "local[4]"
+  spark.sql.session.timeZone: UTC
+  spark.sql.shuffle.partitions: "8"
+  spark.sql.warehouse.dir: /workspace/output/spark/declarative/warehouse

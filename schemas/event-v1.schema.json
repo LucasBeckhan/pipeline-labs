@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pipeline-lab.local/schemas/event-v1.schema.json",
+  "title": "Pipeline Lab Event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "user_id",
+    "event_type",
+    "product_id",
+    "category",
+    "price_cents",
+    "quantity",
+    "event_time",
+    "ingest_time",
+    "region"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "event_id": { "type": "string", "minLength": 1 },
+    "user_id": { "type": "string", "minLength": 1 },
+    "event_type": { "enum": ["view", "cart", "purchase"] },
+    "product_id": { "type": "string", "minLength": 1 },
+    "category": { "enum": ["books", "electronics", "fashion", "sports"] },
+    "price_cents": { "type": "integer", "minimum": 0 },
+    "quantity": { "type": "integer", "minimum": 1 },
+    "event_time": { "type": "string", "format": "date-time" },
+    "ingest_time": { "type": "string", "format": "date-time" },
+    "region": { "enum": ["ap-east", "ap-south", "eu-west", "us-east"] }
+  }
+}

@@ -1,0 +1,36 @@
+.DS_Store
+.idea/
+.vscode/
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.cache/
+*.py[cod]
+*.log
+build/
+dist/
+*.egg-info/
+
+# Generated lab data and engine state
+data/generated/
+data/stream/
+output/
+checkpoints/
+
+# Java / build output
+labs/flink/target/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Local credentials and certificates must never be committed
+*.pem
+*.key
+*.p12
+*.pfx

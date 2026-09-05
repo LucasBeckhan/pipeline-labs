@@ -1,0 +1,2 @@
+-r common.txt
+pyspark[pipelines]==4.2.0
